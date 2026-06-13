@@ -1,0 +1,18 @@
+---
+If:
+  PathMatch: .*hash\.h
+CompileFlags:
+  Add: [-DHASH_IMPLEMENTATION]
+
+---
+If:
+  PathMatch: .*vector\.h
+CompileFlags:
+  Add: [-DVECTOR_IMPLEMENTATION]
+
+---
+Diagnostics:
+  ClangTidy:
+    Remove: [misc-definitions-in-headers]
+CompileFlags:
+  Add: [-xc-header]
